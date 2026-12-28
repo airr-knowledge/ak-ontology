@@ -6,8 +6,7 @@
 clean_exports:
 	rm -rf exports
 
-#all_exports: exports/CL.tsv exports/DOID.tsv exports/PATO.tsv exports/UO.tsv exports/UBERON.tsv exports/OBI.tsv exports/MRO.tsv exports/NCBITaxon.tsv
-all_exports: exports/OBI_tissues.csv exports/MHCRestriction.csv exports/ONTIE_organisms.csv exports/TaxonomicSpecies.csv exports/ONTIE_Diseases.csv exports/BiomedicalInvestigations.csv exports/Cells.csv exports/Diseases.csv exports/PhenotypeAndTraits.csv exports/Units.csv exports/UberAnatomy.csv
+all_exports: exports/Geolocations.csv exports/OBI_tissues.csv exports/MHCRestriction.csv exports/ONTIE_organisms.csv exports/TaxonomicSpecies.csv exports/ONTIE_Diseases.csv exports/BiomedicalInvestigations.csv exports/Cells.csv exports/Diseases.csv exports/PhenotypeAndTraits.csv exports/Units.csv exports/UberAnatomy.csv
 
 exports/:
 	mkdir -p $@
@@ -166,3 +165,21 @@ exports/ONTIE_organisms.tsv: mirror/ONTIE.owl | exports/
 
 exports/ONTIE_organisms.csv exports/ONTIE_organisms_parent.csv: exports/ONTIE_organisms.tsv
 	python3 ../scripts/ontology_table_transform.py exports/ONTIE_organisms.tsv ONTIE_organisms
+
+# BUG: Handle GAZ manually right now
+.PHONY: mirror-GAZ
+.PRECIOUS: $(MIRRORDIR)/GAZ.owl
+mirror-GAZ: | $(TMPDIR)
+	curl -L $(OBOBASE)/GAZ.owl --create-dirs -o $(TMPDIR)/GAZ-download.owl --retry 4 --max-time 2000 && \
+	$(ROBOT) convert -i $(TMPDIR)/GAZ-download.owl -o $(TMPDIR)/$@.owl
+
+exports/GAZ.tsv: imports/GAZ_import.owl | exports/
+	$(ROBOT) export \
+	--input $< \
+	--header 'ID|Label|SubClassOf [ID]' \
+	--entity-select NAMED \
+	--sort ID \
+	--export $@
+
+exports/Geolocations.csv exports/Geolocations_parents.csv: exports/GAZ.tsv
+	python3 ../scripts/ontology_table_transform.py exports/GAZ.tsv Geolocations

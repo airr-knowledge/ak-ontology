@@ -11,7 +11,10 @@
 
   <uri name="http://purl.obolibrary.org/obo/ak-ontology/imports/DOID_import.owl" uri="imports/DOID_import.owl"/>
   <uri name="http://purl.obolibrary.org/obo/ak-ontology/imports/DOID_import.obo" uri="imports/DOID_import.obo"/>
-  
+
+  <uri name="http://purl.obolibrary.org/obo/ak-ontology/imports/GAZ_import.owl" uri="imports/GAZ_import.owl"/>
+  <uri name="http://purl.obolibrary.org/obo/ak-ontology/imports/GAZ_import.obo" uri="imports/GAZ_import.obo"/>
+
   <uri name="http://purl.obolibrary.org/obo/ak-ontology/imports/MRO_import.owl" uri="imports/MRO_import.owl"/>
   <uri name="http://purl.obolibrary.org/obo/ak-ontology/imports/MRO_import.obo" uri="imports/MRO_import.obo"/>
 
